@@ -62,6 +62,14 @@ class HolaMundoHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-type', 'application/json; charset=utf-8')
             self.end_headers()
             self.wfile.write(json.dumps(result).encode('utf-8'))
+        elif self.path == '/users':
+            print(f"[{timestamp}] se llamo al endpoints /users", file=sys.stdout)
+            sys.stdout.flush()
+            result = get_payments_users()
+            self.send_response(200)
+            self.send_header('Content-type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps(result).encode('utf-8'))
         else:
             print(f"[{timestamp}] se llamo al endpoints raiz", file=sys.stdout)
             sys.stdout.flush()
