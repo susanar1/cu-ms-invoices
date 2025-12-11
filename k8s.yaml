@@ -83,6 +83,7 @@ metadata:
   name: cu-ms-invoices
 data:
   LOG_LEVEL: "debug"
+  PAYMENTS_SERVICE_URL: "http://cu-ms-payments.susanarodas-dev.svc.cluster.local:3000/users"
 ---
 apiVersion: v1
 kind: Secret

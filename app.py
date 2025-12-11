@@ -8,11 +8,12 @@ import sys
 import json
 import urllib.request
 import urllib.error
+import os
 from datetime import datetime
 
 PORT = 3000
 
-PAYMENTS_SERVICE_URL = "http://cu-ms-payments.susanarodas-dev.svc.cluster.local:3000/users"
+PAYMENTS_SERVICE_URL = os.environ.get('PAYMENTS_SERVICE_URL', 'http://cu-ms-payments.susanarodas-dev.svc.cluster.local:3000/users')
 
 def get_payments_users():
     """Consume el microservicio de payments para obtener usuarios"""
